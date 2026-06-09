@@ -17,6 +17,14 @@ export default function WrongQuestions() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (router.query.tab === 'special') {
+      setActiveTab('special')
+    } else if (router.query.tab === 'course') {
+      setActiveTab('course')
+    }
+  }, [router.query.tab])
+
+  useEffect(() => {
     if (status === 'authenticated') {
       if (activeTab === 'course') {
         fetch('/api/wrong-questions?groupBy=course')
@@ -72,7 +80,10 @@ export default function WrongQuestions() {
       {/* 标签页 */}
       <div className="flex gap-4 mb-6 border-b border-gray-200">
         <button
-          onClick={() => setActiveTab('course')}
+          onClick={() => {
+            setActiveTab('course')
+            router.replace('/wrong-questions?tab=course', undefined, { shallow: true })
+          }}
           className={`pb-3 px-1 border-b-2 font-medium transition-colors ${
             activeTab === 'course'
               ? 'border-primary-600 text-primary-600'
@@ -85,7 +96,10 @@ export default function WrongQuestions() {
           </span>
         </button>
         <button
-          onClick={() => setActiveTab('special')}
+          onClick={() => {
+            setActiveTab('special')
+            router.replace('/wrong-questions?tab=special', undefined, { shallow: true })
+          }}
           className={`pb-3 px-1 border-b-2 font-medium transition-colors ${
             activeTab === 'special'
               ? 'border-primary-600 text-primary-600'

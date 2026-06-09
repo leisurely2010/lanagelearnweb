@@ -1,9 +1,16 @@
 import { PrismaClient } from '@prisma/client'
 
-const prisma = (globalThis as any).prisma || new PrismaClient()
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined
+}
+
+const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient()
 
 if (process.env.NODE_ENV !== 'production') {
-  (globalThis as any).prisma = prisma
+  globalForPrisma.prisma = prisma
 }
 
 export default prisma
+export { getDb, onlinePrisma, localStore } from './db'

@@ -4,17 +4,18 @@ import { useRouter } from 'next/router'
 import Layout from '@/components/Layout'
 import Card from '@/components/Card'
 import ProgressBar from '@/components/ProgressBar'
+import LessonProgressBar from '@/components/LessonProgressBar'
 import AchievementBadge from '@/components/AchievementBadge'
 import { Trophy, TrendingUp, Calendar, Award, Zap } from 'lucide-react'
 import { WRONG_QUESTION_ACHIEVEMENTS } from '@/lib/achievements'
-import { Course, Progress, Achievement } from '@/types'
+import { Course, Progress as ProgressType, Achievement } from '@/types'
 
 export default function Progress() {
   const { data: session } = useSession()
   const router = useRouter()
   const [userData, setUserData] = useState({ level: 1, totalXP: 0, currentStreak: 0, totalWrongQuestions: 0, totalCorrectedQuestions: 0 })
   const [courses, setCourses] = useState<Course[]>([])
-  const [progress, setProgress] = useState<Progress[]>([])
+  const [progress, setProgress] = useState<ProgressType[]>([])
   const [achievements, setAchievements] = useState<Achievement[]>([])
 
   const fetchData = () => {
@@ -453,26 +454,65 @@ export default function Progress() {
 
       <section className="mb-8">
         <h2 className="text-xl font-semibold text-gray-900 mb-4">课程进度</h2>
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {courses.map(course => {
             const courseProgress = calculateCourseProgress(course.id)
+            const completedLessons = progress.filter(p => p.courseId === course.id && p.completed).length
+            const totalLessons = course.lessons.length
+            const levelLabel = ['', '入门', '初级', '中级', '高级', '精通'][course.level]
+            const progressColor = courseProgress >= 70 ? 'green' : courseProgress >= 30 ? 'yellow' : 'red'
+            const colorClasses = {
+              green: {
+                badge: 'bg-green-100 text-green-700',
+                text: 'text-green-600',
+                bar: 'bg-green-500',
+              },
+              yellow: {
+                badge: 'bg-yellow-100 text-yellow-700',
+                text: 'text-yellow-600',
+                bar: 'bg-yellow-500',
+              },
+              red: {
+                badge: 'bg-red-100 text-red-700',
+                text: 'text-red-600',
+                bar: 'bg-red-500',
+              },
+            }
+            const c = colorClasses[progressColor]
+
             return (
-              <Card 
-                key={course.id} 
-                className="p-4 cursor-pointer hover:shadow-md transition-shadow"
+              <Card
+                key={course.id}
+                className="p-5 cursor-pointer"
                 onClick={() => router.push(`/courses/${course.id}`)}
               >
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center space-x-3">
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center space-x-2">
                     <span className="text-2xl">{course.language === 'English' ? '🇺🇸' : '🇨🇳'}</span>
-                    <div>
-                      <h3 className="font-medium text-gray-900">{course.title}</h3>
-                      <p className="text-sm text-gray-500">{course.lessons.length} 节课</p>
-                    </div>
+                    <span className="text-sm font-medium text-gray-500">{course.language}</span>
                   </div>
-                  <span className="text-lg font-semibold text-primary-600">{Math.round(courseProgress)}%</span>
+                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${c.badge}`}>
+                    {levelLabel}
+                  </span>
                 </div>
-                <ProgressBar progress={courseProgress} />
+
+                <h3 className="text-lg font-semibold text-gray-900 mb-2">{course.title}</h3>
+                <p className="text-sm text-gray-500 mb-4 line-clamp-2">{course.description}</p>
+
+                <div className="flex items-center justify-between text-sm mb-3">
+                  <span className="text-gray-500">
+                    已完成 {completedLessons}/{totalLessons} 节课
+                  </span>
+                  <span className={`text-lg font-bold ${c.text}`}>
+                    {Math.round(courseProgress)}%
+                  </span>
+                </div>
+
+                <LessonProgressBar
+                  totalLessons={totalLessons}
+                  completedLessons={completedLessons}
+                  maxSegments={50}
+                />
               </Card>
             )
           })}

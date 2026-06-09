@@ -55,6 +55,7 @@ export default function SpecialTrainingPractice() {
   const [lastAnswerCorrect, setLastAnswerCorrect] = useState<boolean | null>(null)
   const [answerEffectKey, setAnswerEffectKey] = useState(0)
   const [nextTrainingId, setNextTrainingId] = useState<string | null>(null)
+  const [retryTrigger, setRetryTrigger] = useState(0)
   const pendingSubmitPromisesRef = useRef<Set<Promise<void>>>(new Set())
   const submittingQuestionIdsRef = useRef<Set<string>>(new Set())
 
@@ -62,13 +63,22 @@ export default function SpecialTrainingPractice() {
   useEffect(() => {
     if (trainingId) {
       fetch(`/api/special-training/${trainingId}`)
-        .then(res => res.json())
+        .then(res => {
+          if (!res.ok) {
+            throw new Error('获取训练数据失败')
+          }
+          return res.json()
+        })
         .then(data => {
           setTraining(data)
           setLoading(false)
         })
+        .catch(error => {
+          console.error('Failed to fetch training data:', error)
+          setLoading(false)
+        })
     }
-  }, [trainingId])
+  }, [trainingId, retryTrigger])
 
   // 成就通知队列
   useEffect(() => {
@@ -81,11 +91,25 @@ export default function SpecialTrainingPractice() {
   // 开始训练（在 DungeonTransition onComplete 中调用）
   const startTraining = useCallback(async () => {
     if (!trainingId) return
-    const res = await fetch(`/api/special-training/${trainingId}/start`, {
-      method: 'POST',
-    })
-    const data = await res.json()
-    setAttemptId(data.id)
+    try {
+      const res = await fetch(`/api/special-training/${trainingId}/start`, {
+        method: 'POST',
+      })
+      
+      if (!res.ok) {
+        const errorData = await res.json()
+        throw new Error(errorData.message || '开始讨伐失败')
+      }
+      
+      const data = await res.json()
+      setAttemptId(data.id)
+    } catch (error) {
+      console.error('Failed to start special training:', error)
+      alert('开始讨伐失败，请稍后重试。')
+      // 重置状态，让用户可以重新尝试
+      setDungeonShow(false)
+      setBattleStarted(false)
+    }
   }, [trainingId])
 
   // 处理"开始讨伐"点击
@@ -155,19 +179,20 @@ export default function SpecialTrainingPractice() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ attemptId }),
       })
-      const data = await res.json()
 
       if (!res.ok) {
-        throw new Error(data.message || '完成训练失败')
+        const errorData = await res.json().catch(() => ({}))
+        throw new Error(errorData.message || '完成训练失败')
       }
+
+      const data = await res.json()
 
       if (data.newAchievements && data.newAchievements.length > 0) {
         setNewAchievements(prev => [...prev, ...data.newAchievements])
       }
 
-      if (data.nextTrainingId) {
-        setNextTrainingId(data.nextTrainingId)
-      }
+      // 设置下一个训练ID（确保正确处理空值）
+      setNextTrainingId(data.nextTrainingId || null)
 
       setResult({ correctCount: data.correctCount, totalCount: data.totalCount, score: data.score })
       setPassed(Boolean(data.passed))
@@ -218,6 +243,8 @@ export default function SpecialTrainingPractice() {
   const handleRetryTraining = async () => {
     try {
       resetPracticeState()
+      setRetryTrigger(prev => prev + 1)
+      setLoading(true)
     } catch (error) {
       console.error('Failed to reset special training state:', error)
       alert('重新挑战失败，请稍后重试。')
@@ -231,10 +258,22 @@ export default function SpecialTrainingPractice() {
     }
 
     try {
-      await router.push(`/special-training/practice/${nextTrainingId}`)
+      console.log('Navigating to next training:', nextTrainingId)
+      const result = await router.push(`/special-training/practice/${nextTrainingId}`)
+      // 如果路由跳转失败（返回 false），手动刷新页面
+      if (result === false) {
+        console.warn('Router push returned false, attempting window location')
+        window.location.href = `/special-training/practice/${nextTrainingId}`
+      }
     } catch (error) {
       console.error('Failed to navigate to next training:', error)
-      alert('跳转到下一试炼失败，请稍后重试。')
+      // 捕获异常后尝试直接跳转
+      try {
+        window.location.href = `/special-training/practice/${nextTrainingId}`
+      } catch (e) {
+        console.error('Failed to navigate using window.location:', e)
+        alert('跳转到下一试炼失败，请稍后重试。')
+      }
     }
   }
 
@@ -535,7 +574,8 @@ export default function SpecialTrainingPractice() {
                 {passed && !nextTrainingId && (
                   <button
                     onClick={handleNextTraining}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gray-300 px-8 py-3 font-bold text-gray-700 transition-all active:scale-95"
+                    disabled
+                    className="inline-flex items-center gap-2 rounded-xl bg-gray-300 px-8 py-3 font-bold text-gray-700 transition-all cursor-not-allowed"
                   >
                     <span>下一试炼</span>
                     <ChevronRight className="h-5 w-5" />

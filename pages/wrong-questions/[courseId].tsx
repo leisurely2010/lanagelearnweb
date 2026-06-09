@@ -129,7 +129,7 @@ export default function WrongQuestionsDetail() {
       <Layout>
         <div className="mb-6">
           <button
-            onClick={() => router.push('/wrong-questions')}
+            onClick={() => router.push('/wrong-questions?tab=course')}
             className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors mb-4"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -161,7 +161,7 @@ export default function WrongQuestionsDetail() {
       />
       <div className="mb-6">
         <button
-          onClick={() => router.push('/wrong-questions')}
+          onClick={() => router.push('/wrong-questions?tab=course')}
           className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ArrowLeft className="h-4 w-4" />

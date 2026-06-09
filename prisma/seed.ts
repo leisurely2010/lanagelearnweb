@@ -378,7 +378,7 @@ function generateQuestions(type: string, language: string, level: number): Array
     const englishSynonymBanks: Array<{ word: string; answer: string; options: string[] }> = [
       { word: 'happy', answer: 'joyful', options: ['sad', 'joyful', 'angry', 'afraid'] },
       { word: 'big', answer: 'large', options: ['small', 'large', 'tall', 'short'] },
-      { word: 'fast', answer: 'quick', options: ['slow', 'quick', 'tiny', 'rapid'] },
+      { word: 'fast', answer: 'quick', options: ['slow', 'quick', 'tiny', 'heavy'] },
       { word: 'smart', answer: 'intelligent', options: ['stupid', 'intelligent', 'foolish', 'dumb'] },
       { word: 'love', answer: 'like', options: ['hate', 'like', 'dislike', 'care'] },
       { word: 'pretty', answer: 'beautiful', options: ['ugly', 'beautiful', 'plain', 'homely'] },
@@ -783,6 +783,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'Good morning', options: ['晚安', '早上好', '晚上好', '下午好'], answer: '早上好', feedback: '"Good morning" 的中文意思是 "早上好"' },
           { type: 'choice', question: 'Hello', options: ['再见', '你好', '谢谢', '对不起'], answer: '你好', feedback: '"Hello" 的中文意思是 "你好"' },
+          { type: 'choice', question: 'Goodbye', options: ['你好', '再见', '谢谢', '对不起'], answer: '再见', feedback: '"Goodbye" 的中文意思是 "再见"' },
+          { type: 'choice', question: 'Thank you', options: ['对不起', '没关系', '谢谢', '你好'], answer: '谢谢', feedback: '"Thank you" 的中文意思是 "谢谢"' },
+          { type: 'choice', question: 'Sorry', options: ['谢谢', '你好', '再见', '对不起'], answer: '对不起', feedback: '"Sorry" 的中文意思是 "对不起"' },
         ],
       },
       {
@@ -793,6 +796,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'seven', options: ['四', '五', '六', '七'], answer: '七', feedback: '"seven" 的中文意思是 "七"' },
           { type: 'choice', question: 'three thirty', options: ['三点', '三点半', '两点半', '四点'], answer: '三点半', feedback: '"three thirty" 的中文意思是 "三点半"' },
+          { type: 'choice', question: 'one', options: ['一', '二', '三', '四'], answer: '一', feedback: '"one" 的中文意思是 "一"' },
+          { type: 'choice', question: 'eleven o\'clock', options: ['十一点', '十二点', '一点', '十点'], answer: '十一点', feedback: '"eleven o\'clock" 的中文意思是 "十一点"' },
+          { type: 'choice', question: 'half past six', options: ['六点', '六点半', '七点半', '五点半'], answer: '六点半', feedback: '"half past six" 的中文意思是 "六点半"' },
         ],
       },
     ],
@@ -813,6 +819,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'I have ____ apple.', options: ['a', 'an', 'the', '/'], answer: 'an', feedback: 'Use "an" before vowels' },
           { type: 'choice', question: 'The ____ are playing in the park.', options: ['child', 'children', 'childs', 'childes'], answer: 'children', feedback: 'Plural of "child" is "children"' },
+          { type: 'choice', question: 'I saw ____ elephant at the zoo.', options: ['a', 'an', 'the', '/'], answer: 'an', feedback: 'Use "an" before vowel sounds' },
+          { type: 'choice', question: 'There are two ____ on the desk.', options: ['book', 'books', 'bookes', 'booking'], answer: 'books', feedback: 'Add "s" for regular plural nouns' },
+          { type: 'choice', question: '____ sun rises in the east.', options: ['A', 'An', 'The', '/'], answer: 'The', feedback: 'Use "the" for unique things' },
         ],
       },
       {
@@ -823,6 +832,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'She ____ to school every day.', options: ['go', 'goes', 'going', 'went'], answer: 'goes', feedback: 'Third person singular needs "s"' },
           { type: 'choice', question: 'They ____ basketball now.', options: ['play', 'plays', 'playing', 'are playing'], answer: 'are playing', feedback: 'Use present continuous for actions happening now' },
+          { type: 'choice', question: 'I ____ breakfast at 7 AM every day.', options: ['eat', 'eats', 'eating', 'ate'], answer: 'eat', feedback: 'First person uses base form' },
+          { type: 'choice', question: 'Look! The cat ____ on the sofa.', options: ['sleeps', 'sleep', 'is sleeping', 'slept'], answer: 'is sleeping', feedback: 'Present continuous: be + -ing' },
+          { type: 'choice', question: 'We ____ to the park yesterday.', options: ['go', 'goes', 'went', 'going'], answer: 'went', feedback: 'Past tense of "go" is "went"' },
         ],
       },
     ],
@@ -843,6 +855,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'How are you?', options: ['你多大了？', '你好吗？', '你去哪？', '你做什么？'], answer: '你好吗？', feedback: '"How are you?" 是问"你好吗？"' },
           { type: 'choice', question: 'Nice to meet you', options: ['很高兴见到你', '再见', '谢谢', '对不起'], answer: '很高兴见到你', feedback: '"Nice to meet you" 意思是"很高兴见到你"' },
+          { type: 'choice', question: 'What is your name?', options: ['你多大了？', '你叫什么名字？', '你好吗？', '你住哪里？'], answer: '你叫什么名字？', feedback: '"What is your name?" 是问"你叫什么名字？"' },
+          { type: 'choice', question: 'Where are you from?', options: ['你多大了？', '你从哪里来？', '你去哪？', '你好吗？'], answer: '你从哪里来？', feedback: '"Where are you from?" 是问"你从哪里来？"' },
+          { type: 'choice', question: 'See you later', options: ['马上见', '等会儿见', '回头见', '明天见'], answer: '回头见', feedback: '"See you later" 意思是"回头见"' },
         ],
       },
     ],
@@ -864,6 +879,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'engineer', options: ['医生', '工程师', '教师', '律师'], answer: '工程师', feedback: '"engineer" 是"工程师"' },
           { type: 'choice', question: 'manager', options: ['员工', '经理', '老板', '客户'], answer: '经理', feedback: '"manager" 是"经理"' },
+          { type: 'choice', question: 'accountant', options: ['会计', '律师', '医生', '教师'], answer: '会计', feedback: '"accountant" 是"会计"' },
+          { type: 'choice', question: 'nurse', options: ['医生', '护士', '药剂师', '护理员'], answer: '护士', feedback: '"nurse" 是"护士"' },
+          { type: 'choice', question: 'chef', options: ['服务员', '厨师', '收银员', '经理'], answer: '厨师', feedback: '"chef" 是"厨师"' },
         ],
       },
       {
@@ -874,6 +892,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'excited', options: ['难过的', '兴奋的', '生气的', '害怕的'], answer: '兴奋的', feedback: '"excited" 是"兴奋的"' },
           { type: 'choice', question: 'worried', options: ['开心的', '担心的', '累的', '饿的'], answer: '担心的', feedback: '"worried" 是"担心的"' },
+          { type: 'choice', question: 'disappointed', options: ['满意的', '失望的', '惊讶的', '困惑的'], answer: '失望的', feedback: '"disappointed" 是"失望的"' },
+          { type: 'choice', question: 'confused', options: ['清楚的', '困惑的', '自信的', '紧张的'], answer: '困惑的', feedback: '"confused" 是"困惑的"' },
+          { type: 'choice', question: 'grateful', options: ['生气的', '悲伤的', '感激的', '骄傲的'], answer: '感激的', feedback: '"grateful" 是"感激的"' },
         ],
       },
     ],
@@ -894,6 +915,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'I ____ to the park yesterday.', options: ['go', 'goes', 'went', 'going'], answer: 'went', feedback: 'Use past tense for yesterday' },
           { type: 'choice', question: 'What ____ you doing at 8 PM?', options: ['are', 'were', 'was', 'is'], answer: 'were', feedback: 'Use past continuous for specific time' },
+          { type: 'choice', question: 'She ____ basketball after school last week.', options: ['play', 'plays', 'played', 'playing'], answer: 'played', feedback: 'Use past tense for last week' },
+          { type: 'choice', question: 'They ____ me yesterday evening.', options: ['call', 'calls', 'calling', 'called'], answer: 'called', feedback: 'Use past tense for yesterday evening' },
+          { type: 'choice', question: 'He ____ a movie with his friends last night.', options: ['see', 'sees', 'saw', 'seeing'], answer: 'saw', feedback: 'Use past tense for last night' },
         ],
       },
       {
@@ -904,6 +928,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: 'This book is ____ than that one.', options: ['interesting', 'more interesting', 'most interesting', 'interestinger'], answer: 'more interesting', feedback: 'Use "more" for longer adjectives' },
           { type: 'choice', question: 'She is ____ student in the class.', options: ['smart', 'smarter', 'smartest', 'the smartest'], answer: 'the smartest', feedback: 'Use "the + -est" for superlative' },
+          { type: 'choice', question: 'My car is ____ than yours.', options: ['fast', 'faster', 'fastest', 'more fast'], answer: 'faster', feedback: 'One-syllable adjectives use "-er"' },
+          { type: 'choice', question: 'This is ____ movie I have ever seen.', options: ['good', 'better', 'the best', 'best'], answer: 'the best', feedback: 'Irregular: use "the best" for superlative' },
+          { type: 'choice', question: 'Today is ____ than yesterday.', options: ['hot', 'hotter', 'more hot', 'the hottest'], answer: 'hotter', feedback: 'Double the final consonant before "-er"' },
         ],
       },
     ],
@@ -923,6 +950,15 @@ const courses = [
         type: 'listening',
         exercises: [
           { type: 'choice', question: 'What is the weather like?', options: ['Sunny', 'Rainy', 'Cloudy', 'Snowy'], answer: 'Sunny', feedback: '天气很好，阳光明媚' },
+          { type: 'choice', question: 'What time does the meeting start?', options: ['9:00 AM', '10:00 AM', '11:00 AM', '2:00 PM'], answer: '10:00 AM', feedback: '会议上午十点开始' },
+          { type: 'choice', question: 'Where are they going for lunch?', options: ['Italian restaurant', 'Chinese restaurant', 'Japanese restaurant', 'Fast food'], answer: 'Chinese restaurant', feedback: '他们要去中餐馆吃午餐' },
+          { type: 'choice', question: 'How does she get to work?', options: ['By bus', 'By car', 'By subway', 'On foot'], answer: 'By subway', feedback: '她坐地铁上班' },
+          { type: 'choice', question: 'What did he buy at the store?', options: ['A shirt', 'A book', 'A phone', 'Shoes'], answer: 'A book', feedback: '他在商店买了一本书' },
+          { type: 'choice', question: 'Who is coming to visit?', options: ['His mother', 'His friend', 'His teacher', 'His boss'], answer: 'His friend', feedback: '他的朋友要来拜访' },
+          { type: 'choice', question: 'Why is she happy today?', options: ['Got a promotion', 'It is her birthday', 'She won a prize', 'She passed the exam'], answer: 'She passed the exam', feedback: '她通过了考试所以很开心' },
+          { type: 'choice', question: 'What color is her new dress?', options: ['Red', 'Blue', 'Green', 'Yellow'], answer: 'Blue', feedback: '她的新裙子是蓝色的' },
+          { type: 'choice', question: 'How many people are coming to the party?', options: ['Five', 'Ten', 'Fifteen', 'Twenty'], answer: 'Ten', feedback: '有十个人要来参加派对' },
+          { type: 'choice', question: 'What is his favorite hobby?', options: ['Reading', 'Swimming', 'Cooking', 'Photography'], answer: 'Reading', feedback: '他最喜欢的爱好是阅读' },
         ],
       },
     ],
@@ -1061,6 +1097,7 @@ const courses = [
           { type: 'choice', question: '辩论文章的第一段应该包含？', options: ['所有证据', '中心论点', '结论', '个人故事'], answer: '中心论点', feedback: '第一段应该陈述中心论点' },
           { type: 'choice', question: '在辩论文章中，引用权威来源是为了？', options: ['增加字数', '增强说服力', '显示知识', '让文章更长'], answer: '增强说服力', feedback: '引用权威来源可以增强说服力' },
           { type: 'choice', question: '反驳对方观点时应该？', options: ['忽略它们', '尊重地回应', '嘲笑它们', '直接跳过'], answer: '尊重地回应', feedback: '应该尊重地回应对方观点' },
+          { type: 'choice', question: '辩论文章中使用过渡词的作用是？', options: ['让文章更啰嗦', '增强逻辑连贯性', '美化排版', '减少字数'], answer: '增强逻辑连贯性', feedback: '过渡词可以增强文章的逻辑连贯性' },
         ],
       },
     ],
@@ -1082,6 +1119,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '早上见面应该说什么？', options: ['晚安', '早上好', '晚上好', '下午好'], answer: '早上好', feedback: '早上问候应该说"早上好"' },
           { type: 'choice', question: '"你好"是什么意思？', options: ['Goodbye', 'Hello', 'Thank you', 'Sorry'], answer: 'Hello', feedback: '"你好" means Hello in English' },
+          { type: 'choice', question: '用中文说"谢谢"表达什么？', options: ['问候', '道歉', '感谢', '告别'], answer: '感谢', feedback: '"谢谢"用于表达感谢' },
+          { type: 'choice', question: '"再见"的中文意思是？', options: ['Hello', 'Goodbye', 'Thank you', 'Sorry'], answer: 'Goodbye', feedback: '"再见" means Goodbye' },
+          { type: 'choice', question: '自我介绍时说"我叫..."表示？', options: ['我很饿', '我的名字是...', '我很好', '我想回家'], answer: '我的名字是...', feedback: '"我叫..." means "My name is..."' },
         ],
       },
       {
@@ -1092,6 +1132,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '"5"用中文怎么说？', options: ['四', '五', '六', '七'], answer: '五', feedback: '5 is "五" in Chinese' },
           { type: 'choice', question: '"下午2点"英文是:', options: ['2 AM', '2 PM', '14:00', 'two oclock'], answer: '2 PM', feedback: '下午2点 is "2 PM" in English' },
+          { type: 'choice', question: '中文中"十"表示哪个数字？', options: ['8', '9', '10', '11'], answer: '10', feedback: '"十" means 10' },
+          { type: 'choice', question: '"三点半"表示什么时间？', options: ['2:30', '3:00', '3:30', '4:00'], answer: '3:30', feedback: '"三点半" means 3:30' },
+          { type: 'choice', question: '用中文问"现在几点"是什么意思？', options: ['What day is it?', 'What time is it?', 'How are you?', 'Where are you?'], answer: 'What time is it?', feedback: '"现在几点" means "What time is it?"' },
         ],
       },
     ],
@@ -1112,6 +1155,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '一____书', options: ['个', '本', '只', '条'], answer: '本', feedback: '书的量词是"本"' },
           { type: 'choice', question: '一____笔', options: ['本', '支', '个', '张'], answer: '支', feedback: '笔的量词是"支"' },
+          { type: 'choice', question: '一____狗', options: ['只', '条', '个', '匹'], answer: '条', feedback: '狗的量词是"条"' },
+          { type: 'choice', question: '一____桌子', options: ['个', '张', '把', '条'], answer: '张', feedback: '桌子的量词是"张"' },
+          { type: 'choice', question: '一____马', options: ['头', '匹', '只', '条'], answer: '匹', feedback: '马的量词是"匹"' },
         ],
       },
       {
@@ -1122,6 +1168,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '我____饭。', options: ['吃', '喝', '看', '写'], answer: '吃', feedback: '吃饭 means to eat' },
           { type: 'choice', question: '这个苹果很____。', options: ['快乐', '漂亮', '甜', '快'], answer: '甜', feedback: '苹果应该用"甜"来形容' },
+          { type: 'choice', question: '他____书。', options: ['吃', '喝', '看', '睡'], answer: '看', feedback: '看书 means to read' },
+          { type: 'choice', question: '今天天气很____。', options: ['快', '慢', '好', '苦'], answer: '好', feedback: '天气用"好"来形容' },
+          { type: 'choice', question: '她____歌很好听。', options: ['说', '唱', '写', '读'], answer: '唱', feedback: '唱歌 means to sing' },
         ],
       },
     ],
@@ -1142,6 +1191,14 @@ const courses = [
         exercises: [
           { type: 'choice', question: '服务员，我要____。', options: ['买单', '点菜', '打包', '预约'], answer: '点菜', feedback: '点餐时说"点菜"' },
           { type: 'choice', question: '这个菜很____。', options: ['贵', '好吃', '辣', '咸'], answer: '好吃', feedback: '可以说菜"好吃"' },
+          { type: 'choice', question: '请给我____。', options: ['菜单', '桌子', '椅子', '账单'], answer: '菜单', feedback: '要菜单时说"请给我菜单"' },
+          { type: 'choice', question: '服务员，____。', options: ['再见', '买单', '你好', '谢谢'], answer: '买单', feedback: '结账时说"买单"' },
+          { type: 'choice', question: '这个菜有点____。', options: ['甜', '香', '辣', '大'], answer: '辣', feedback: '可以评价菜"有点辣"' },
+          { type: 'choice', question: '我想____这个菜。', options: ['取消', '点', '扔掉', '看'], answer: '点', feedback: '点菜说"点这个菜"' },
+          { type: 'choice', question: '有什么____吗？', options: ['推荐', '椅子', '菜单', '图书'], answer: '推荐', feedback: '询问推荐菜说"有什么推荐吗"' },
+          { type: 'choice', question: '我需要____筷子。', options: ['三', '一双', '一根', '二'], answer: '一双', feedback: '筷子用"一双"' },
+          { type: 'choice', question: '请____慢慢地。', options: ['说', '跑', '唱', '跳'], answer: '说', feedback: '请对方慢点说话' },
+          { type: 'choice', question: '谢谢你的____。', options: ['帮忙', '美食', '款待', '招待'], answer: '款待', feedback: '感谢招待说"谢谢你的款待"' },
         ],
       },
     ],
@@ -1163,6 +1220,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '机场', options: ['airport', 'station', 'bus stop', 'harbor'], answer: 'airport', feedback: '"机场" is "airport"' },
           { type: 'choice', question: '火车票', options: ['bus ticket', 'train ticket', 'plane ticket', 'subway ticket'], answer: 'train ticket', feedback: '"火车票" is "train ticket"' },
+          { type: 'choice', question: '护照', options: ['visa', 'passport', 'ID card', 'driver license'], answer: 'passport', feedback: '"护照" is "passport"' },
+          { type: 'choice', question: '火车站', options: ['airport', 'bus station', 'train station', 'subway station'], answer: 'train station', feedback: '"火车站" is "train station"' },
+          { type: 'choice', question: '行李', options: ['clothes', 'luggage', 'ticket', 'cash'], answer: 'luggage', feedback: '"行李" is "luggage"' },
         ],
       },
       {
@@ -1173,6 +1233,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '这个多少钱？', options: ['How much is this?', 'What is this?', 'Where is this?', 'How is this?'], answer: 'How much is this?', feedback: '询问价格用"How much is this?"' },
           { type: 'choice', question: '便宜', options: ['expensive', 'cheap', 'good', 'bad'], answer: 'cheap', feedback: '"便宜" is "cheap"' },
+          { type: 'choice', question: '贵', options: ['cheap', 'expensive', 'nice', 'ugly'], answer: 'expensive', feedback: '"贵" is "expensive"' },
+          { type: 'choice', question: '打折', options: ['discount', 'free', 'gift', 'return'], answer: 'discount', feedback: '"打折" is "discount"' },
+          { type: 'choice', question: '付款', options: ['to save', 'to pay', 'to buy', 'to sell'], answer: 'to pay', feedback: '"付款" means "to pay"' },
         ],
       },
     ],
@@ -1193,6 +1256,10 @@ const courses = [
         exercises: [
           { type: 'choice', question: '我____书看完了。', options: ['把', '被', '让', '给'], answer: '把', feedback: '用把字句表示主动动作' },
           { type: 'choice', question: '杯子____打碎了。', options: ['把', '被', '让', '给'], answer: '被', feedback: '用被字句表示被动' },
+          { type: 'choice', question: '请____门关上。', options: ['把', '被', '让', '叫'], answer: '把', feedback: '请求别人做动作用把字句' },
+          { type: 'choice', question: '作业____我写完了。', options: ['把', '被', '让', '叫'], answer: '被', feedback: '作业是动作的承受者，用被字句' },
+          { type: 'choice', question: '妈妈____衣服洗好了。', options: ['把', '被', '让', '叫'], answer: '把', feedback: '妈妈是主动者，用把字句' },
+          { type: 'choice', question: '窗户____风吹开了。', options: ['让', '把', '被', '给'], answer: '被', feedback: '窗户是被风吹开的，用被字句' },
         ],
       },
       {
@@ -1202,6 +1269,9 @@ const courses = [
         type: 'grammar',
         exercises: [
           { type: 'choice', question: '我听____了。', options: ['清楚', '明白', '到', '见'], answer: '清楚', feedback: '"听清楚了"是正确的表达' },
+          { type: 'choice', question: '他跑得____。', options: ['很快', '快乐', '好看', '好吃'], answer: '很快', feedback: '"跑得很快"是正确表达' },
+          { type: 'choice', question: '她吃得____。', options: ['很多', '太饱', '很饱', '饱了'], answer: '很饱', feedback: '"吃得很饱"是正确的表达' },
+          { type: 'choice', question: '他写____了作业。', options: ['完', '到', '好', '得'], answer: '完', feedback: '"写完了"表示动作完成' },
         ],
       },
     ],
@@ -1221,6 +1291,15 @@ const courses = [
         type: 'listening',
         exercises: [
           { type: 'choice', question: '明天天气怎么样？', options: ['晴天', '下雨', '多云', '下雪'], answer: '晴天', feedback: '明天是晴天' },
+          { type: 'choice', question: '今天的温度是多少度？', options: ['15度', '20度', '25度', '30度'], answer: '25度', feedback: '今天25度，很舒适' },
+          { type: 'choice', question: '明天会刮风吗？', options: ['会，风力很大', '不会刮风', '不确定', '晚上才刮风'], answer: '会，风力很大', feedback: '明天会有大风' },
+          { type: 'choice', question: '周末适合出门吗？', options: ['适合', '不适合，会下雨', '适合但会很热', '不知道'], answer: '不适合，会下雨', feedback: '周末预报有雨，不适合出门' },
+          { type: 'choice', question: '后天的最低温度是多少？', options: ['5度', '10度', '15度', '20度'], answer: '10度', feedback: '后天最低温度10度' },
+          { type: 'choice', question: '未来几天天气如何？', options: ['持续晴天', '会降温', '持续升温', '变化不定'], answer: '会降温', feedback: '未来几天会降温' },
+          { type: 'choice', question: '今天紫外线强吗？', options: ['很弱', '中等', '很强', '没有'], answer: '很强', feedback: '今天紫外线很强，注意防晒' },
+          { type: 'choice', question: '明天早上会起雾吗？', options: ['会', '不会', '可能会', '上午起雾'], answer: '会', feedback: '明天早上预报有雾' },
+          { type: 'choice', question: '后天空气质量如何？', options: ['优', '良', '轻度污染', '重度污染'], answer: '良', feedback: '后天空气质量为良' },
+          { type: 'choice', question: '今天适合洗车吗？', options: ['适合', '不适合', '上午可以', '下午可以'], answer: '不适合', feedback: '预报说会下雨，不适合洗车' },
         ],
       },
     ],
@@ -1432,6 +1511,7 @@ const courses = [
           { type: 'choice', question: 'The report, ____ was published yesterday, has caused much debate.', options: ['which', 'that', 'what', 'who'], answer: 'which', feedback: 'Use "which" for non-restrictive clauses' },
           { type: 'choice', question: 'He is the man ____ I think is the best candidate.', options: ['who', 'whom', 'which', 'whose'], answer: 'who', feedback: 'Use "who" as the subject of the clause' },
           { type: 'choice', question: '____ we have finished the project, we can take a break.', options: ['Now that', 'Because', 'Although', 'If'], answer: 'Now that', feedback: '"Now that" indicates cause and effect with recent completion' },
+          { type: 'choice', question: 'The woman ____ son is a doctor lives next door.', options: ['who', 'whom', 'whose', 'which'], answer: 'whose', feedback: '"Whose" shows possession in relative clauses' },
         ],
       },
       {
@@ -1443,6 +1523,7 @@ const courses = [
           { type: 'choice', question: 'You ____ have told me about the meeting earlier.', options: ['should', 'would', 'could', 'might'], answer: 'should', feedback: '"Should have" expresses criticism of past action' },
           { type: 'choice', question: 'He ____ have finished the work by now.', options: ['must', 'should', 'would', 'could'], answer: 'must', feedback: '"Must have" expresses strong deduction' },
           { type: 'choice', question: '____ you like to join us for dinner?', options: ['Would', 'Will', 'Shall', 'Can'], answer: 'Would', feedback: '"Would you like" is a polite invitation' },
+          { type: 'choice', question: 'He ____ be the new manager, but I am not sure.', options: ['must', 'should', 'might', 'would'], answer: 'might', feedback: '"Might" expresses possibility/uncertainty' },
         ],
       },
       {
@@ -1454,6 +1535,7 @@ const courses = [
           { type: 'choice', question: 'I am interested ____ learning more about this topic.', options: ['in', 'on', 'at', 'for'], answer: 'in', feedback: 'Interested is followed by "in"' },
           { type: 'choice', question: 'The book is different ____ what I expected.', options: ['from', 'to', 'than', 'with'], answer: 'from', feedback: 'Different is followed by "from"' },
           { type: 'choice', question: 'He is capable ____ completing the task.', options: ['of', 'to', 'for', 'in'], answer: 'of', feedback: 'Capable is followed by "of"' },
+          { type: 'choice', question: 'She insisted ____ paying for the meal.', options: ['on', 'in', 'at', 'for'], answer: 'on', feedback: 'Insist is followed by "on"' },
         ],
       },
     ],
@@ -1475,6 +1557,8 @@ const courses = [
           { type: 'choice', question: '论文摘要的目的是什么？', options: ['介绍作者', '概括整篇论文', '列出参考文献', '致谢'], answer: '概括整篇论文', feedback: '摘要需要概括整篇论文' },
           { type: 'choice', question: '论文的"方法"部分应该描述？', options: ['研究发现', '研究设计和过程', '研究结论', '研究背景'], answer: '研究设计和过程', feedback: '方法部分描述研究设计和过程' },
           { type: 'choice', question: '引用文献时，最重要的是？', options: ['引用越多越好', '准确和恰当', '只引用知名学者', '只引用最新文献'], answer: '准确和恰当', feedback: '引用文献要准确和恰当' },
+          { type: 'choice', question: '论文的"讨论"部分主要做什么？', options: ['罗列数据', '解释研究发现的意义', '重复方法', '致谢'], answer: '解释研究发现的意义', feedback: '讨论部分解释研究发现的意义' },
+          { type: 'choice', question: '研究论文的"结论"应该？', options: ['提出新的研究问题', '总结并呼应引言', '重复所有数据', '只写一句话'], answer: '总结并呼应引言', feedback: '结论应该总结并呼应引言' },
         ],
       },
       {
@@ -1486,6 +1570,8 @@ const courses = [
           { type: 'choice', question: '执行摘要应该放在报告的？', options: ['最前面', '中间', '最后', '附录'], answer: '最前面', feedback: '执行摘要应该放在报告最前面' },
           { type: 'choice', question: '技术报告中的图表应该？', options: ['没有必要', '清晰标注', '尽量复杂', '使用很多颜色'], answer: '清晰标注', feedback: '图表应该清晰标注' },
           { type: 'choice', question: '报告的建议部分应该？', options: ['模糊不清', '具体可行', '非常笼统', '不切实际'], answer: '具体可行', feedback: '建议应该具体可行' },
+          { type: 'choice', question: '报告的"背景"部分主要介绍？', options: ['具体的解决方案', '问题和研究背景', '详细的预算', '团队成员的简历'], answer: '问题和研究背景', feedback: '背景部分介绍问题和研究背景' },
+          { type: 'choice', question: '报告结尾的"附录"通常包括？', options: ['摘要', '主要结论', '补充材料和数据', '致谢'], answer: '补充材料和数据', feedback: '附录包括补充材料和数据' },
         ],
       },
     ],
@@ -1552,6 +1638,7 @@ const courses = [
           { type: 'choice', question: '这个问题____重要，需要认真对待。', options: ['十分', '有点', '稍微', '几乎'], answer: '十分', feedback: '"十分"表示程度很高' },
           { type: 'choice', question: '他____不会来了，我们别等了。', options: ['恐怕', '肯定', '一定', '确实'], answer: '恐怕', feedback: '"恐怕"表示推测和担忧' },
           { type: 'choice', question: '这个消息让大家____感到意外。', options: ['都', '也', '还', '才'], answer: '都', feedback: '"都"表示包括全部' },
+          { type: 'choice', question: '他____完成了任务，只是时间有点紧。', options: ['终于', '最终', '总算', '毕竟'], answer: '总算', feedback: '"总算"表示经过等待后实现' },
         ],
       },
       {
@@ -1562,6 +1649,7 @@ const courses = [
         exercises: [
           { type: 'choice', question: '____遇到多大的困难，____要坚持到底。', options: ['无论...都', '虽然...但是', '因为...所以', '不但...而且'], answer: '无论...都', feedback: '条件关系用"无论...都"' },
           { type: 'choice', question: '____时间紧，任务重，____大家还是按时完成了工作。', options: ['虽然...但是', '因为...所以', '如果...就', '不但...而且'], answer: '虽然...但是', feedback: '转折关系用"虽然...但是"' },
+          { type: 'choice', question: '____我们认真准备，____一定能取得好成绩。', options: ['虽然...但是', '因为...所以', '只要...就', '无论...都'], answer: '只要...就', feedback: '条件关系用"只要...就"' },
         ],
       },
       {
@@ -1572,6 +1660,7 @@ const courses = [
         exercises: [
           { type: 'choice', question: '古汉语中"之"的常见用法不包括：', options: ['的', '他/她/它', '到', '因为'], answer: '因为', feedback: '"之"不表示"因为"' },
           { type: 'choice', question: '古汉语中"而"的常见用法是：', options: ['表示并列、转折等关系', '表示原因', '表示时间', '表示地点'], answer: '表示并列、转折等关系', feedback: '"而"表示并列、转折等关系' },
+          { type: 'choice', question: '古汉语中"乎"的用法是：', options: ['表示疑问', '表示肯定', '表示否定', '表示时间'], answer: '表示疑问', feedback: '"乎"常用于表示疑问语气' },
         ],
       },
     ],
@@ -1592,6 +1681,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '学术论文的关键词应该？', options: ['越多越好', '准确反映论文主题', '随便选几个', '只用一个'], answer: '准确反映论文主题', feedback: '关键词应该准确反映论文主题' },
           { type: 'choice', question: '学术论文的语言应该？', options: ['华丽辞藻', '严谨规范', '口语化', '情绪化'], answer: '严谨规范', feedback: '学术论文语言应该严谨规范' },
+          { type: 'choice', question: '学术论文的"文献综述"应该怎么做？', options: ['简单罗列文献', '批判性地分析和归纳', '只引用自己读过的', '尽量少引用'], answer: '批判性地分析和归纳', feedback: '文献综述需要批判性地分析和归纳' },
+          { type: 'choice', question: '学术论文的标题应该？', options: ['很长很复杂', '简洁准确地反映研究内容', '跟内容无关', '用问句'], answer: '简洁准确地反映研究内容', feedback: '标题应该简洁准确地反映研究内容' },
+          { type: 'choice', question: '学术论文中引用他人观点时应该？', options: ['直接复制', '标明出处并适当改写', '隐藏来源', '只写作者名'], answer: '标明出处并适当改写', feedback: '引用他人观点需要标明出处并适当改写' },
         ],
       },
       {
@@ -1602,6 +1694,9 @@ const courses = [
         exercises: [
           { type: 'choice', question: '小说创作中，人物塑造应该？', options: ['完美无缺', '丰满立体', '简单单一', '只描写外貌'], answer: '丰满立体', feedback: '人物应该丰满立体' },
           { type: 'choice', question: '文学作品中的环境描写是为了？', options: ['凑字数', '渲染气氛，衬托人物', '展示写景能力', '没什么用'], answer: '渲染气氛，衬托人物', feedback: '环境描写用于渲染气氛，衬托人物' },
+          { type: 'choice', question: '小说中矛盾冲突的作用是？', options: ['可有可无', '推动情节发展', '让读者烦躁', '凑字数'], answer: '推动情节发展', feedback: '矛盾冲突推动情节发展' },
+          { type: 'choice', question: '写作时如何让文章引人入胜？', options: ['使用很多难词', '设置悬念和转折', '写得越长越好', '频繁换话题'], answer: '设置悬念和转折', feedback: '设置悬念和转折能让文章引人入胜' },
+          { type: 'choice', question: '散文创作最重要的是？', options: ['格式规范', '真挚情感和优美文字', '长篇大论', '使用华丽辞藻'], answer: '真挚情感和优美文字', feedback: '散文最重要的是真挚情感和优美文字' },
         ],
       },
     ],
@@ -3828,11 +3923,16 @@ async function main() {
   console.log('Seed data created successfully')
 }
 
-main()
-  .catch((e) => {
-    console.error(e)
-    process.exit(1)
-  })
-  .finally(async () => {
-    await prisma.$disconnect()
-  })
+export { courses, exams, specialTrainings, stories }
+
+const isDirectRun = process.argv.join('|').includes('seed.ts') || process.argv[1]?.includes('seed')
+if (isDirectRun) {
+  main()
+    .catch((e) => {
+      console.error(e)
+      process.exit(1)
+    })
+    .finally(async () => {
+      await prisma.$disconnect()
+    })
+}

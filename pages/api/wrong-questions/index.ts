@@ -1,10 +1,11 @@
 import { NextApiRequest, NextApiResponse } from 'next'
 import { getServerSession } from 'next-auth/next'
 import { authOptions } from '@/lib/auth'
-import prisma from '@/lib/prisma'
+import { getDb } from '@/lib/db'
 import { checkAndUnlockAchievements } from '@/lib/achievements'
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const prisma = getDb(req)
   const session = await getServerSession(req, res, authOptions)
 
   if (!session || !session.user) {

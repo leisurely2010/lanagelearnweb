@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSession, signOut } from 'next-auth/react'
-import { Menu, X, BookOpen, Home, Trophy, Users, User, LogOut, AlertCircle, Award } from 'lucide-react'
+import { Menu, X, BookOpen, Home, Trophy, Users, User, LogOut, AlertCircle, Award, ChevronDown, Settings } from 'lucide-react'
+import DatabaseToggle from './DatabaseToggle'
 
 interface LayoutProps {
   children: React.ReactNode
@@ -9,6 +10,7 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps) {
   const { data: session } = useSession()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [userMenuOpen, setUserMenuOpen] = useState(false)
 
   const navItems = [
     { href: '/', icon: Home, label: '首页' },
@@ -26,39 +28,73 @@ export default function Layout({ children }: LayoutProps) {
       <header className="bg-white shadow-sm sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center space-x-2">
-              <BookOpen className="h-8 w-8 text-primary-600" />
-              <span className="text-xl font-bold text-gray-900">语言学习平台</span>
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2">
+                <BookOpen className="h-8 w-8 text-primary-600" />
+                <span className="text-xl font-bold text-gray-900">语言学习平台</span>
+              </div>
+
+              <nav className="hidden md:flex items-center space-x-6">
+                {navItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="flex items-center space-x-1 text-gray-600 hover:text-primary-600 transition-colors text-base"
+                  >
+                    <item.icon className="h-5 w-5" />
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </nav>
             </div>
 
-            <nav className="hidden md:flex items-center space-x-8">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center space-x-1 text-gray-600 hover:text-primary-600 transition-colors"
-                >
-                  <item.icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </a>
-              ))}
-            </nav>
-
             <div className="flex items-center space-x-4">
+              <DatabaseToggle />
               {session ? (
-                <>
-                  <div className="flex items-center space-x-2">
-                    <User className="h-5 w-5 text-gray-600" />
-                    <span className="text-sm text-gray-600">{session.user.name}</span>
-                  </div>
+                <div className="relative">
                   <button
-                    onClick={() => signOut()}
-                    className="flex items-center space-x-1 px-3 py-1.5 text-sm text-gray-600 hover:text-red-600 transition-colors"
+                    onClick={() => setUserMenuOpen(!userMenuOpen)}
+                    className="flex items-center space-x-2 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors"
                   >
-                    <LogOut className="h-4 w-4" />
-                    <span>退出</span>
+                    <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                      <User className="h-4 w-4 text-primary-600" />
+                    </div>
+                    <span className="text-sm text-gray-700 hidden sm:inline">{session.user.name}</span>
+                    <ChevronDown className={`h-4 w-4 text-gray-500 transition-transform ${userMenuOpen ? 'rotate-180' : ''}`} />
                   </button>
-                </>
+
+                  {userMenuOpen && (
+                    <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-lg border py-2 z-50">
+                      <a
+                        href="/profile"
+                        className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-50 transition-colors"
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        <User className="h-4 w-4" />
+                        <span>个人中心</span>
+                      </a>
+                      <a
+                        href="/settings"
+                        className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-50 transition-colors"
+                        onClick={() => setUserMenuOpen(false)}
+                      >
+                        <Settings className="h-4 w-4" />
+                        <span>设置</span>
+                      </a>
+                      <div className="border-t my-1" />
+                      <button
+                        onClick={() => {
+                          setUserMenuOpen(false)
+                          signOut()
+                        }}
+                        className="flex items-center space-x-2 px-4 py-2 text-red-600 hover:bg-gray-50 transition-colors w-full text-left"
+                      >
+                        <LogOut className="h-4 w-4" />
+                        <span>退出登录</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <div className="flex items-center space-x-4">
                   <a href="/auth/login" className="text-sm text-gray-600 hover:text-primary-600">

@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import prisma from '@/lib/prisma'
+import { getDb } from '@/lib/db'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
@@ -60,8 +60,7 @@ const calculateStreak = (progressRecords: any[], todayStr: string) => {
   return streak
 }
 
-// 检查和解锁成就
-const checkAndUnlockAchievements = async (userId: string) => {
+const checkAndUnlockAchievements = async (userId: string, prisma: any) => {
   try {
     const unlockedAchievements = await prisma.achievement.findMany({ where: { userId } })
     const unlockedTitles = new Set(unlockedAchievements.map(a => a.title))
@@ -136,6 +135,7 @@ export default async function handler(
   req: NextApiRequest,
   res: NextApiResponse
 ) {
+  const prisma = getDb(req)
   const session = await getServerSession(req, res, authOptions)
   
   if (!session) {
@@ -197,7 +197,7 @@ export default async function handler(
       })
 
       // 检查和解锁成就
-      await checkAndUnlockAchievements(userId)
+      await checkAndUnlockAchievements(userId, prisma)
     }
 
     res.status(200).json(progressResult)

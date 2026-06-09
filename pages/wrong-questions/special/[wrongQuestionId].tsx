@@ -1,11 +1,20 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/router'
 import Layout from '@/components/Layout'
 import Card from '@/components/Card'
 import AchievementNotification from '@/components/AchievementNotification'
-import { ArrowLeft, AlertCircle, CheckCircle2, Check, X } from 'lucide-react'
+import { ArrowLeft, AlertCircle, CheckCircle2, Check, X, Shuffle } from 'lucide-react'
 import { WrongQuestion, Achievement } from '@/types'
+
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  return shuffled
+}
 
 export default function SpecialWrongQuestionDetail() {
   const { data: session, status } = useSession()
@@ -19,6 +28,8 @@ export default function SpecialWrongQuestionDetail() {
   const [answerInput, setAnswerInput] = useState('')
   const [newAchievement, setNewAchievement] = useState<Achievement | null>(null)
   const [tempOption, setTempOption] = useState<string | null>(null)
+  const [shuffleKey, setShuffleKey] = useState(0)
+  const [removed, setRemoved] = useState(false)
 
   useEffect(() => {
     if (status === 'authenticated' && wrongQuestionId) {
@@ -49,10 +60,17 @@ export default function SpecialWrongQuestionDetail() {
   const getOptions = (question: string, type: string): string[] => {
     const parsed = parseQuestion(question)
     if (parsed.options) {
-      return parsed.options
+      const uniqueOptions = [...new Set(parsed.options)]
+      return shuffleArray(uniqueOptions)
     }
     return []
   }
+
+  const options = useMemo(() => {
+    if (!wrongQuestion) return []
+    return getOptions(wrongQuestion.question, wrongQuestion.type)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wrongQuestion, shuffleKey])
 
   const handleSubmit = async (userAnswer: string) => {
     if (!session || !wrongQuestion) return
@@ -74,12 +92,22 @@ export default function SpecialWrongQuestionDetail() {
         body: JSON.stringify({ correct: isCorrect }),
       })
       
-      if (isCorrect && newConsecutiveCorrect >= 3) {
-        await handleRemove()
-      }
+      setWrongQuestion(prev => prev ? {
+        ...prev,
+        consecutiveCorrect: newConsecutiveCorrect
+      } : null)
     } catch (err) {
       console.error('Error updating question:', err)
     }
+  }
+
+  const handleRetry = () => {
+    setShowAnswer(false)
+    setSelectedOption(null)
+    setFeedback(null)
+    setAnswerInput('')
+    setTempOption(null)
+    setShuffleKey(prev => prev + 1)
   }
 
   const handleRemove = async () => {
@@ -97,7 +125,7 @@ export default function SpecialWrongQuestionDetail() {
         }
       }
       
-      router.push('/wrong-questions')
+      setRemoved(true)
     } catch (err) {
       console.error('Error removing question:', err)
     }
@@ -107,7 +135,6 @@ export default function SpecialWrongQuestionDetail() {
     if (!wrongQuestion) return null
     
     const parsed = parseQuestion(wrongQuestion.question)
-    const options = getOptions(wrongQuestion.question, wrongQuestion.type)
     const hasOptions = options.length > 0
 
     switch (wrongQuestion.type) {
@@ -145,6 +172,13 @@ export default function SpecialWrongQuestionDetail() {
                   {feedback === 'correct' ? <Check className="h-5 w-5 text-green-600" /> : <X className="h-5 w-5 text-red-600" />}
                 </div>
                 <div className="text-gray-700">正确答案: {wrongQuestion.answer}</div>
+                <button
+                  onClick={handleRetry}
+                  className="mt-3 w-full py-2 px-4 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
+                >
+                  <Shuffle className="h-4 w-4" />
+                  再答一次
+                </button>
               </div>
             )}
           </div>
@@ -225,12 +259,43 @@ export default function SpecialWrongQuestionDetail() {
     )
   }
 
+  if (removed) {
+    return (
+      <Layout>
+        <AchievementNotification
+          achievement={newAchievement}
+          onClose={() => setNewAchievement(null)}
+        />
+        <div className="mb-6">
+          <button
+            onClick={() => router.push('/wrong-questions?tab=special')}
+            className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors mb-4"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>返回错题本</span>
+          </button>
+        </div>
+        <div className="text-center py-12">
+          <CheckCircle2 className="h-16 w-16 text-green-400 mx-auto mb-4" />
+          <h3 className="text-lg font-medium text-gray-900 mb-2">错题已移除</h3>
+          <p className="text-gray-500 mb-6">这道题已经连续答对3次，从错题本中移除</p>
+          <button
+            onClick={() => router.push('/wrong-questions?tab=special')}
+            className="px-6 py-2.5 bg-primary-600 text-white font-medium rounded-xl hover:bg-primary-700 transition-colors"
+          >
+            返回错题本
+          </button>
+        </div>
+      </Layout>
+    )
+  }
+
   if (!wrongQuestion) {
     return (
       <Layout>
         <div className="mb-6">
           <button
-            onClick={() => router.push('/wrong-questions')}
+            onClick={() => router.push('/wrong-questions?tab=special')}
             className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors mb-4"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -241,7 +306,7 @@ export default function SpecialWrongQuestionDetail() {
           <div className="text-6xl mb-4">❌</div>
           <h3 className="text-lg font-medium text-gray-900 mb-2">错题不存在</h3>
           <button
-            onClick={() => router.push('/wrong-questions')}
+            onClick={() => router.push('/wrong-questions?tab=special')}
             className="px-6 py-2.5 bg-primary-600 text-white font-medium rounded-xl hover:bg-primary-700 transition-colors"
           >
             返回错题本
@@ -259,7 +324,7 @@ export default function SpecialWrongQuestionDetail() {
       />
       <div className="mb-6">
         <button
-          onClick={() => router.push('/wrong-questions')}
+          onClick={() => router.push('/wrong-questions?tab=special')}
           className="flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors mb-4"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -288,16 +353,25 @@ export default function SpecialWrongQuestionDetail() {
               <p className="text-green-600">{wrongQuestion.answer}</p>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 flex-wrap">
+              {wrongQuestion.consecutiveCorrect >= 3 && (
+                <button
+                  onClick={handleRemove}
+                  className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors"
+                >
+                  移出错题本
+                </button>
+              )}
               <button
-                onClick={handleRemove}
-                className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors"
+                onClick={handleRetry}
+                className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
               >
-                移出错题本
+                <Shuffle className="h-4 w-4" />
+                再答一次
               </button>
               <button
-                onClick={() => router.push('/wrong-questions')}
-                className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors"
+                onClick={() => router.push('/wrong-questions?tab=special')}
+                className="flex-1 px-4 py-2.5 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors"
               >
                 返回错题本
               </button>
